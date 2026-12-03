@@ -43,6 +43,23 @@ export const TEAM_SEARCH_NAMES: Record<string, string> = {
   'USA': 'USA',
   'Valência': 'Valencia CF',
   'Vasco': 'Vasco da Gama',
+  // NBA
+  'Boston Celtics': 'Boston Celtics',
+  'Brooklyn Nets': 'Brooklyn Nets',
+  'Chicago Bulls': 'Chicago Bulls',
+  'Cleveland Cavaliers': 'Cleveland Cavaliers',
+  'Dallas Mavericks': 'Dallas Mavericks',
+  'Denver Nuggets': 'Denver Nuggets',
+  'Golden State Warriors': 'Golden State Warriors',
+  'Houston Rockets': 'Houston Rockets',
+  'LA Clippers': 'LA Clippers',
+  'Los Angeles Lakers': 'Los Angeles Lakers',
+  'Miami Heat': 'Miami Heat',
+  'Milwaukee Bucks': 'Milwaukee Bucks',
+  'New York Knicks': 'New York Knicks',
+  'Oklahoma City Thunder': 'Oklahoma City Thunder',
+  'Phoenix Suns': 'Phoenix Suns',
+  'San Antonio Spurs': 'San Antonio Spurs',
 }
 
 /* ── Fallback colors when badge image fails ── */
@@ -85,6 +102,23 @@ export const TEAM_COLORS: Record<string, { bg: string; text: string }> = {
   'Portugal': { bg: '#006600', text: '#FF0000' },
   'USA': { bg: '#002868', text: '#BF0A30' },
   'Valência': { bg: '#FF4500', text: '#000' },
+  // NBA (cores oficiais de cada time)
+  'Boston Celtics': { bg: '#007A33', text: '#fff' },
+  'Brooklyn Nets': { bg: '#000', text: '#fff' },
+  'Chicago Bulls': { bg: '#CE1141', text: '#fff' },
+  'Cleveland Cavaliers': { bg: '#860038', text: '#FDBB30' },
+  'Dallas Mavericks': { bg: '#00538C', text: '#fff' },
+  'Denver Nuggets': { bg: '#0E2240', text: '#FEC524' },
+  'Golden State Warriors': { bg: '#1D428A', text: '#FFC72C' },
+  'Houston Rockets': { bg: '#CE1141', text: '#fff' },
+  'LA Clippers': { bg: '#C8102E', text: '#1D428A' },
+  'Los Angeles Lakers': { bg: '#552583', text: '#FDB927' },
+  'Miami Heat': { bg: '#98002E', text: '#F9A01B' },
+  'Milwaukee Bucks': { bg: '#00471B', text: '#EEE1C6' },
+  'New York Knicks': { bg: '#006BB6', text: '#F58426' },
+  'Oklahoma City Thunder': { bg: '#007AC1', text: '#EF3B24' },
+  'Phoenix Suns': { bg: '#1D1160', text: '#E56020' },
+  'San Antonio Spurs': { bg: '#000', text: '#C4CED4' },
 }
 
 export function getInitials(team: string): string {
@@ -92,6 +126,13 @@ export function getInitials(team: string): string {
     'Al-Hilal': 'AH', 'Borussia Dortmund': 'BVB', 'Boca Juniors': 'BOC',
     'Inter Miami': 'MIA', 'Manchester City': 'MCI', 'Manchester United': 'MUN',
     'Real Madrid': 'RMA', 'São Paulo': 'SPF',
+    // NBA
+    'Boston Celtics': 'BOS', 'Brooklyn Nets': 'BKN', 'Chicago Bulls': 'CHI',
+    'Cleveland Cavaliers': 'CLE', 'Dallas Mavericks': 'DAL', 'Denver Nuggets': 'DEN',
+    'Golden State Warriors': 'GSW', 'Houston Rockets': 'HOU', 'LA Clippers': 'LAC',
+    'Los Angeles Lakers': 'LAL', 'Miami Heat': 'MIA', 'Milwaukee Bucks': 'MIL',
+    'New York Knicks': 'NYK', 'Oklahoma City Thunder': 'OKC', 'Phoenix Suns': 'PHX',
+    'San Antonio Spurs': 'SAS',
   }
   if (map[team]) return map[team]
   const words = team.split(/\s+/)
@@ -130,6 +171,23 @@ const WIKI_SEARCH_NAMES: Record<string, string> = {
   'Palmeiras': 'Palmeiras football club',
   'Chelsea': 'Chelsea F.C.',
   'Arsenal': 'Arsenal F.C.',
+  // NBA — sem sufixo "football club" (são times de basquete)
+  'Boston Celtics': 'Boston Celtics',
+  'Brooklyn Nets': 'Brooklyn Nets',
+  'Chicago Bulls': 'Chicago Bulls',
+  'Cleveland Cavaliers': 'Cleveland Cavaliers',
+  'Dallas Mavericks': 'Dallas Mavericks',
+  'Denver Nuggets': 'Denver Nuggets',
+  'Golden State Warriors': 'Golden State Warriors',
+  'Houston Rockets': 'Houston Rockets',
+  'LA Clippers': 'Los Angeles Clippers',
+  'Los Angeles Lakers': 'Los Angeles Lakers',
+  'Miami Heat': 'Miami Heat',
+  'Milwaukee Bucks': 'Milwaukee Bucks',
+  'New York Knicks': 'New York Knicks',
+  'Oklahoma City Thunder': 'Oklahoma City Thunder',
+  'Phoenix Suns': 'Phoenix Suns',
+  'San Antonio Spurs': 'San Antonio Spurs',
 }
 
 async function fetchWikipediaBadge(team: string): Promise<string | undefined> {

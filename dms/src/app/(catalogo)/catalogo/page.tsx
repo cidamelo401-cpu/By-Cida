@@ -104,6 +104,7 @@ export default function CatalogoPage() {
     { key: 'Seleções', label: 'Seleções' },
     { key: 'Internacional', label: 'Internacional' },
     { key: 'Nacional', label: 'Nacional' },
+    { key: 'NBA', label: 'NBA' },
     { key: '__kids__', label: '👶 Kids' },
     { key: '__sob_encomenda__', label: 'Sob encomenda' },
   ] as const
