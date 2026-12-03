@@ -71,6 +71,23 @@ export const COMMON_TEAMS = [
   'USA',
   'Valência',
   'Vasco',
+  // NBA
+  'Boston Celtics',
+  'Brooklyn Nets',
+  'Chicago Bulls',
+  'Cleveland Cavaliers',
+  'Dallas Mavericks',
+  'Denver Nuggets',
+  'Golden State Warriors',
+  'Houston Rockets',
+  'LA Clippers',
+  'Los Angeles Lakers',
+  'Miami Heat',
+  'Milwaukee Bucks',
+  'New York Knicks',
+  'Oklahoma City Thunder',
+  'Phoenix Suns',
+  'San Antonio Spurs',
 ]
 
 /** Display labels for sizes in the public catalog (international naming) */
