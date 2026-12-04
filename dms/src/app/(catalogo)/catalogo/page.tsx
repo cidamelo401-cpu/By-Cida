@@ -411,7 +411,7 @@ export default function CatalogoPage() {
                       </div>
                       <div className="mt-auto pt-1">
                         {isSobEncomenda && shirt.sell_price <= 0 ? (
-                          <p className="text-base font-bold text-[#C9A84C]">Sob consulta</p>
+                          <p className="text-base font-bold text-[#C9A84C]">Por encomenda</p>
                         ) : shirt.pix_price && shirt.pix_price > 0 ? (
                           <>
                             <p className="flex flex-wrap items-baseline gap-1">
@@ -530,7 +530,7 @@ export default function CatalogoPage() {
                           {team.name}
                         </p>
                         <p className="text-xs text-[#C9A84C] font-bold mt-auto pt-1">
-                          {team.minPrice === Infinity || (activeCollection === '__sob_encomenda__' && team.minPrice <= 0) ? 'Sob consulta' : formatCurrency(team.minPrice)}
+                          {team.minPrice === Infinity || (activeCollection === '__sob_encomenda__' && team.minPrice <= 0) ? 'Por encomenda' : formatCurrency(team.minPrice)}
                         </p>
                         <span className="mt-1 w-full text-center rounded-lg bg-[#C9A84C]/10 text-[#C9A84C] text-xs font-bold uppercase py-2 tracking-wide">
                           Ver Camisas

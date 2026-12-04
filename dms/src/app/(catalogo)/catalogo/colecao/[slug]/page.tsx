@@ -274,7 +274,7 @@ export default function CollectionShirtsPage({ params }: { params: Promise<{ slu
                       </div>
                       <div className="mt-auto pt-1">
                         {isSobEncomenda && shirt.sell_price <= 0 ? (
-                          <p className="text-base font-bold text-[#C9A84C]">Sob consulta</p>
+                          <p className="text-base font-bold text-[#C9A84C]">Por encomenda</p>
                         ) : shirt.pix_price && shirt.pix_price > 0 ? (
                           <>
                             <p className="flex flex-wrap items-baseline gap-1">
