@@ -369,7 +369,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             )}
 
             {product.status === 'sob_encomenda' && product.sell_price <= 0 ? (
-              <p className="mt-6 text-3xl sm:text-4xl font-extrabold text-[#C9A84C]">Sob consulta</p>
+              <p className="mt-6 text-3xl sm:text-4xl font-extrabold text-[#C9A84C]">Por encomenda</p>
             ) : product.pix_price && product.pix_price > 0 ? (
               <div className="mt-6">
                 <p className="flex flex-wrap items-baseline gap-2">
@@ -460,7 +460,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                 <button
                   type="button"
                   onClick={() => {
-                    const priceText = product.status === 'sob_encomenda' && product.sell_price <= 0 ? 'Sob consulta' : formatCurrency(product.sell_price)
+                    const priceText = product.status === 'sob_encomenda' && product.sell_price <= 0 ? 'Por encomenda' : formatCurrency(product.sell_price)
                     const msg = `Olá! Vi essa camisa no catálogo e gostaria de encomendar um tamanho que não está disponível.\n\n⚽ ${product.team}\n📋 ${modelLabel} · ${versionLabel}\n💰 ${priceText}\n\n🔗 ${productUrl}\n\nPoderia verificar a disponibilidade para mim?`
                     window.location.assign(getWhatsAppLink(WHATSAPP_NUMBER, msg))
                   }}
