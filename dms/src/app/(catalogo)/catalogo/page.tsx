@@ -85,6 +85,8 @@ export default function CatalogoPage() {
         result = result.filter((p) => p.status === 'sob_encomenda')
       } else if (activeCollection === '__kids__') {
         result = result.filter((p) => KIDS_SIZES.includes(p.size))
+      } else if (activeCollection === '__retro__') {
+        result = result.filter((p) => p.model === 'retro')
       } else {
         result = result.filter((p) => p.country_league?.trim() === activeCollection)
       }
@@ -105,6 +107,7 @@ export default function CatalogoPage() {
     { key: 'Internacional', label: 'Internacional' },
     { key: 'Nacional', label: 'Nacional' },
     { key: 'NBA', label: 'NBA' },
+    { key: '__retro__', label: '🕰️ Retrô' },
     { key: '__kids__', label: '👶 Kids' },
     { key: '__sob_encomenda__', label: 'Sob encomenda' },
   ] as const
