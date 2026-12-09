@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { formatCurrency, getWhatsAppLink, normalizeSearch } from '@/lib/utils/format'
+import { formatCurrency, normalizeSearch } from '@/lib/utils/format'
 import { MODEL_LABELS, VERSION_LABELS, CATALOG_SIZE_LABELS, CATALOG_ADULT_SIZES, CATALOG_KIDS_SIZES } from '@/lib/constants/products'
 import type { Database, ProductSize } from '@/types/database'
 import CatalogShell from './_components/CatalogShell'
 import TeamBadge from './_components/TeamBadge'
 import { useTeamBadges } from './_components/useTeamBadges'
+import LeadCaptureModal from './_components/LeadCaptureModal'
 
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '5511992963041'
 
@@ -47,6 +48,7 @@ export default function CatalogoPage() {
   const [search, setSearch] = useState('')
   const [error, setError] = useState('')
   const [activeCollection, setActiveCollection] = useState<string | null>(null)
+  const [leadShirt, setLeadShirt] = useState<GroupedShirt | null>(null)
 
   useEffect(() => {
     async function load() {
@@ -434,9 +436,7 @@ export default function CatalogoPage() {
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation()
-                            const productUrl = `${window.location.origin}${href}`
-                            const msg = `Olá! Tenho interesse na camisa ${shirt.team} (sob encomenda). Pode me passar mais informações?\n\n${productUrl}`
-                            window.location.assign(getWhatsAppLink(WHATSAPP_NUMBER, msg))
+                            setLeadShirt(shirt)
                           }}
                           className="mt-1 w-full flex items-center justify-center gap-1 rounded-lg text-[10px] font-bold uppercase py-2 px-1 tracking-tight whitespace-nowrap bg-white/10 text-gray-300 hover:bg-white/20 transition-colors cursor-pointer border-0"
                         >
@@ -581,6 +581,20 @@ export default function CatalogoPage() {
           )
         )}
       </main>
+
+      <LeadCaptureModal
+        open={!!leadShirt}
+        onClose={() => setLeadShirt(null)}
+        team={leadShirt?.team ?? ''}
+        model={leadShirt?.model ?? null}
+        size={null}
+        sellPrice={leadShirt?.sell_price ?? null}
+        productId={leadShirt?.fallbackId ?? null}
+        buildMessage={(name) => {
+          const productUrl = `${window.location.origin}/catalogo/${leadShirt?.fallbackId ?? ''}`
+          return `Oi! Meu nome é ${name}. Tenho interesse na camisa ${leadShirt?.team} (sob encomenda). Pode me passar mais informações?\n\n${productUrl}`
+        }}
+      />
     </CatalogShell>
   )
 }
