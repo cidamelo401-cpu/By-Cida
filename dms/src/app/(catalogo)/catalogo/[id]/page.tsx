@@ -395,10 +395,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                 </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    const msg = `Olá! Vi essa camisa no catálogo e gostaria de consultar a disponibilidade sob encomenda.\n\n⚽ ${product.team}\n📋 ${modelLabel} · ${versionLabel}\n\n🔗 ${productUrl}`
-                    window.location.assign(getWhatsAppLink(WHATSAPP_NUMBER, msg))
-                  }}
+                  onClick={() => setShowLeadModal(true)}
                   className="mt-4 flex items-center justify-center gap-3 w-full px-6 py-4 rounded-xl bg-white/10 text-gray-300 font-bold uppercase tracking-wide text-sm hover:bg-white/20 transition-colors cursor-pointer border-0"
                 >
                   <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
@@ -412,7 +409,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                 {/* WhatsApp CTA — button puro, sem <a> para evitar interceptação do Next.js */}
                 <button
                   type="button"
-                  onClick={() => { window.location.assign(whatsappUrl) }}
+                  onClick={() => setShowLeadModal(true)}
                   className="mt-6 flex items-center justify-center gap-3 w-full px-6 py-4 rounded-xl bg-[#25D366] text-white font-bold uppercase tracking-wide text-base hover:bg-[#1fb855] transition-colors cursor-pointer border-0"
                 >
                   <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
