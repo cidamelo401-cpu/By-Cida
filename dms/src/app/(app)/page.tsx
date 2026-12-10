@@ -138,7 +138,7 @@ export default function DashboardPage() {
           .in('sale_status', ['paga', 'enviada', 'entregue']),
         supabase
           .from('sale_items')
-          .select('quantity, unit_price, cost_price, sales!inner(sale_status, payment_status, created_at)')
+          .select('quantity, unit_price, cost_price, sales!inner(id, discount, sale_status, payment_status, created_at)')
           .gte('sales.created_at', monthStart)
           .in('sales.sale_status', ['paga', 'enviada', 'entregue'])
           .eq('sales.payment_status', 'pago'),
@@ -180,17 +180,32 @@ export default function DashboardPage() {
 
       const salesThisMonth = monthSalesRes.count ?? 0
 
-      const monthItems = (monthItemsRes.data as { quantity: number; unit_price: number; cost_price: number }[] | null) ?? []
+      type MonthItem = {
+        quantity: number
+        unit_price: number
+        cost_price: number
+        sales: { id: string; discount: number | null } | null
+      }
+      const monthItems = (monthItemsRes.data as MonthItem[] | null) ?? []
 
-      const grossThisMonth = monthItems.reduce(
-        (sum, item) => sum + Number(item.unit_price) * Number(item.quantity),
-        0
-      )
+      // Desconto é por venda, não por item — agrupa por venda antes de descontar,
+      // senão uma venda com vários itens teria o desconto subtraído várias vezes.
+      const monthSalesMap = new Map<string, { discount: number; revenue: number; cost: number }>()
+      monthItems.forEach((item) => {
+        const saleId = item.sales?.id ?? '—'
+        const entry = monthSalesMap.get(saleId) ?? { discount: item.sales?.discount ?? 0, revenue: 0, cost: 0 }
+        entry.revenue += Number(item.unit_price) * Number(item.quantity)
+        entry.cost += Number(item.cost_price) * Number(item.quantity)
+        monthSalesMap.set(saleId, entry)
+      })
 
-      const profitThisMonth = monthItems.reduce(
-        (sum, item) => sum + (Number(item.unit_price) - Number(item.cost_price)) * Number(item.quantity),
-        0
-      )
+      let grossThisMonth = 0
+      let profitThisMonth = 0
+      monthSalesMap.forEach((entry) => {
+        const netRevenue = Math.max(0, entry.revenue - entry.discount)
+        grossThisMonth += netRevenue
+        profitThisMonth += netRevenue - entry.cost
+      })
 
       const pendingAmount = (pendingSalesRes.data ?? []).reduce(
         (sum, s) => sum + (s.amount_pending ?? 0),

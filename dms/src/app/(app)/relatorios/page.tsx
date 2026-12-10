@@ -227,10 +227,9 @@ export default function ReportsPage() {
               .filter((v): v is string => Boolean(v))
           )
         )
-        const netTotal = s.sale_items.reduce(
-          (sum, item) => sum + (item.unit_price - item.cost_price) * item.quantity,
-          0
-        )
+        const netTotal =
+          s.sale_items.reduce((sum, item) => sum + (item.unit_price - item.cost_price) * item.quantity, 0) -
+          (s.discount ?? 0)
         return {
           ...s,
           customer_name: s.customers?.name ?? null,
@@ -245,25 +244,44 @@ export default function ReportsPage() {
     const { startTs, endTs } = rangeToTimestamps(startDate, endDate)
     const { data, error } = await supabase
       .from('sale_items')
-      .select('quantity, unit_price, cost_price, sales!inner(code, created_at, sale_status, payment_status)')
+      .select('quantity, unit_price, cost_price, sales!inner(id, code, discount, created_at, sale_status, payment_status)')
       .gte('sales.created_at', startTs)
       .lte('sales.created_at', endTs)
       .neq('sales.sale_status', 'cancelada')
       .eq('sales.payment_status', 'pago')
     if (error) throw error
 
-    type ProfitItem = { quantity: number; unit_price: number; cost_price: number; sales: { code: string } | null }
+    type ProfitItem = {
+      quantity: number
+      unit_price: number
+      cost_price: number
+      sales: { id: string; code: string; discount: number | null } | null
+    }
+
+    // Agrupa por venda primeiro — o desconto é por venda, não por item, então
+    // precisa ser descontado uma única vez por venda (não repetido em cada item dela).
+    const bySaleId = new Map<string, { code: string; discount: number; revenue: number; cost: number }>()
+    ;((data as ProfitItem[] | null) ?? []).forEach((item) => {
+      const saleId = item.sales?.id ?? '—'
+      const entry = bySaleId.get(saleId) ?? {
+        code: item.sales?.code ?? '—',
+        discount: item.sales?.discount ?? 0,
+        revenue: 0,
+        cost: 0,
+      }
+      entry.revenue += item.unit_price * item.quantity
+      entry.cost += item.cost_price * item.quantity
+      bySaleId.set(saleId, entry)
+    })
 
     let revenue = 0
     let cost = 0
     const bySaleMap = new Map<string, number>()
-    ;((data as ProfitItem[] | null) ?? []).forEach((item) => {
-      const itemRevenue = item.unit_price * item.quantity
-      const itemCost = item.cost_price * item.quantity
-      revenue += itemRevenue
-      cost += itemCost
-      const code = item.sales?.code ?? '—'
-      bySaleMap.set(code, (bySaleMap.get(code) ?? 0) + (itemRevenue - itemCost))
+    bySaleId.forEach((entry) => {
+      const netRevenue = Math.max(0, entry.revenue - entry.discount)
+      revenue += netRevenue
+      cost += entry.cost
+      bySaleMap.set(entry.code, (bySaleMap.get(entry.code) ?? 0) + (netRevenue - entry.cost))
     })
 
     setProfitData({
