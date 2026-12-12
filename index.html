@@ -7,7 +7,7 @@
   <meta name="description" content="Você é mãe, mas também é mulher, sonho, força e recomeço. Reconecte-se com quem você é além da maternidade.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -59,7 +59,7 @@
     }
 
     body {
-      font-family: 'Karla', 'Segoe UI', system-ui, sans-serif;
+      font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
       background: var(--ground);
       color: var(--text);
       min-height: 100vh;
@@ -80,9 +80,9 @@
     }
 
     .profile h1 {
-      font-family: 'Cormorant Garamond', 'Georgia', serif;
+      font-family: 'Playfair Display', 'Georgia', serif;
       font-size: 42px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.05;
       letter-spacing: -0.5px;
       color: var(--text);
@@ -104,6 +104,56 @@
       max-width: 34ch;
     }
 
+    /* ── Ana card ── */
+    .ana-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .ana-card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--brass);
+    }
+
+    .ana-card .ana-info {
+      flex: 1;
+    }
+
+    .ana-card .ana-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ana-card .ana-role {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      margin-top: 2px;
+    }
+
+    .ana-card .ana-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .ana-card .ana-ig:hover { color: var(--accent); }
+
+    .ana-card .ana-ig svg { width: 14px; height: 14px; fill: currentColor; }
+
     /* ── Section headers ── */
     .section-label {
       font-size: 12px;
@@ -112,6 +162,99 @@
       letter-spacing: 2.5px;
       color: var(--brass);
       margin-bottom: 16px;
+    }
+
+    /* ── Historia ── */
+    .historia {
+      margin-bottom: 36px;
+    }
+
+    .historia p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    .historia p strong {
+      font-weight: 600;
+    }
+
+    .historia .story-quote {
+      border-left: 3px solid var(--brass);
+      padding: 16px 20px;
+      margin: 20px 0;
+      background: var(--brass-soft);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .historia .story-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 0;
+      font-weight: 400;
+    }
+
+    .historia .read-more {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .historia .read-more:hover { text-decoration: underline; }
+
+    /* ── Nossos Encontros (gallery grid) ── */
+    .encontros {
+      margin-bottom: 36px;
+    }
+
+    .encontro-item {
+      margin-bottom: 24px;
+    }
+
+    .encontro-item .encontro-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--brass);
+      margin-bottom: 10px;
+    }
+
+    .encontro-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .encontro-gallery img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .encontro-gallery a {
+      display: block;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .encontro-gallery a img {
+      transition: transform 0.3s ease;
+    }
+
+    .encontro-gallery a:hover img {
+      transform: scale(1.05);
     }
 
     /* ── Events ── */
@@ -165,7 +308,7 @@
     }
 
     .event-date .day {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 22px;
       font-weight: 700;
       line-height: 1;
@@ -337,7 +480,7 @@
     }
 
     .pull-quote blockquote {
-      font-family: 'Cormorant Garamond', 'Georgia', serif;
+      font-family: 'Playfair Display', 'Georgia', serif;
       font-size: 30px;
       font-weight: 400;
       font-style: italic;
@@ -349,7 +492,7 @@
 
     .pull-quote cite {
       display: block;
-      font-family: 'Karla', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-style: normal;
       font-size: 12px;
       font-weight: 500;
@@ -369,7 +512,7 @@
     }
 
     .footer-brand {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 15px;
       font-weight: 500;
       color: var(--text-soft);
@@ -383,14 +526,15 @@
 
     /* ── Entrance ── */
     @media (prefers-reduced-motion: no-preference) {
-      .profile, .historia, .events, .link-section, .pull-quote, .footer {
+      .profile, .historia, .encontros, .events, .link-section, .pull-quote, .footer {
         animation: enter 0.5s ease both;
       }
       .profile       { animation-delay: 0s; }
       .historia      { animation-delay: 0.08s; }
-      .link-section  { animation-delay: 0.2s; }
-      .pull-quote    { animation-delay: 0.3s; }
-      .footer        { animation-delay: 0.36s; }
+      .encontros     { animation-delay: 0.16s; }
+      .link-section  { animation-delay: 0.24s; }
+      .pull-quote    { animation-delay: 0.32s; }
+      .footer        { animation-delay: 0.38s; }
 
       @keyframes enter {
         from { opacity: 0; transform: translateY(14px); }
@@ -403,13 +547,15 @@
       .profile h1 { font-size: 52px; }
       .profile-bio { font-size: 19px; max-width: none; }
       .pull-quote blockquote { font-size: 34px; }
-      .historia p, .historia .section-label { font-size: 17px; }
+      .historia p { font-size: 17px; }
+      .ana-card img { width: 110px; height: 110px; }
     }
 
     @media (max-width: 380px) {
       .profile h1 { font-size: 34px; }
       .pull-quote blockquote { font-size: 24px; }
       .page { padding: 36px 18px 48px; }
+      .encontro-gallery { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -421,21 +567,66 @@
       <p class="profile-bio">Você é mãe, mas também é mulher, sonho, força e recomeço. Reconecte-se com quem você é.</p>
     </header>
 
+    <!-- Ana Claudia -->
+    <div class="ana-card">
+      <img src="eventos/img/sobre/ana-claudia-nova.png" alt="Ana Claudia Bandrade">
+      <div class="ana-info">
+        <div class="ana-name">Ana Claudia Bandrade</div>
+        <div class="ana-role">Terapeuta e Mentora de Mães</div>
+        <a href="https://www.instagram.com/anaclaudiasbandrade" target="_blank" rel="noopener" class="ana-ig">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          @anaclaudiasbandrade
+        </a>
+      </div>
+    </div>
+
     <!-- Nossa História -->
-    <section class="historia" style="margin-bottom: 36px;">
-      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 28px;">
-        <img src="eventos/img/sobre/ana-claudia.jpg" alt="Ana Claudia Bandrade" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; border: 2px solid var(--brass);">
-        <p style="font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--text);">Ana Claudia Bandrade</p>
-        <p style="font-size: 14px; color: var(--text-soft); letter-spacing: 0.5px;">Coach e Terapeuta de Mães</p>
+    <section class="historia">
+      <h2 class="section-label">Como tudo começou</h2>
+      <p>Quando a Maya nasceu, a Ana atravessou um puerpério intenso, marcado por uma crise de pânico logo no terceiro dia de vida da filha e diversas crises de ansiedade que exigiram terapia e apoio para que ela reencontrasse o próprio eixo.</p>
+      <p>Sete meses depois, o cenário ainda era desafiador. A privação severa de sono somada à rotina exaustiva desencadeou uma profunda crise de identidade. O antigo trabalho já não fazia sentido e a Ana sentia uma saudade imensa da mulher que era antes.</p>
+      <p>Incentivada pela cunhada, tomou uma decisão simples: alugou o salão de festas do prédio e chamou 4 amigas — incluindo a cunhada, que ficou encarregada de levar os vinhos. Depois de confirmar com a pediatra se podia tomar uma tacinha amamentando, pediu pizzas e se permitiu viver aquela noite.</p>
+
+      <div class="story-quote">
+        <p>"Eu só queria um canto onde eu pudesse falar que estava difícil sem ouvir 'mas aproveita, passa rápido'."</p>
       </div>
 
-      <h2 class="section-label">Nossa História</h2>
-      <p style="font-size: 16px; line-height: 1.7; color: var(--text); margin-bottom: 14px;">Quando a Maya tinha 7 meses, a Ana estava exausta. Cansada de não dormir, de se sentir sozinha na maternidade, de querer ser ouvida sem julgamento.</p>
-      <p style="font-size: 16px; line-height: 1.7; color: var(--text); margin-bottom: 14px;">Chamou 4 amigas, perguntou pra pediatra se podia tomar vinho amamentando, alugou o salão do prédio — e nasceu a primeira <strong>Noite do Vinho</strong>.</p>
-      <p style="font-size: 16px; line-height: 1.7; color: var(--text); margin-bottom: 14px;">De 4 foram pra 10, de 10 pra 20. Hoje são mais de 30 mães que se encontram pra conversar, desabafar, rir e brindar. Vieram os passeios de lancha, a imersão na natureza, as viagens.</p>
-      <p style="font-size: 16px; line-height: 1.7; color: var(--text);"><strong>Mulher Além de Mãe</strong> é o lembrete de que ser mãe não apaga quem você é. Um espaço onde toda mãe tem voz, tem vez, e pode se reconectar com a mulher que sempre existiu.</p>
+      <p>Seis meses depois, o pedido veio das próprias amigas: queriam repetir a dose. No segundo encontro, já eram 8 mulheres. Ali, a Ana enxergou que aquilo era uma necessidade real de muitas mães que precisavam de um espaço seguro de acolhimento.</p>
+      <p>A Noite do Vinho virou o <strong>Mães & Vinhos</strong>. De 4, foram para 8, depois 10, 20... Hoje, os encontros reúnem dezenas de mulheres. E a comunidade cresceu junto: já passam de 200 mulheres no grupo do WhatsApp. Além dos encontros com vinho, vieram os passeios de lancha, as imersões na natureza e as viagens em grupo.</p>
 
-      <a href="eventos/nossa-historia.html" style="display: inline-block; margin-top: 16px; font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 500;">Leia a história completa →</a>
+      <a href="eventos/nossa-historia.html" class="read-more">Leia a história completa →</a>
+    </section>
+
+    <!-- Nossos Encontros -->
+    <section class="encontros">
+      <h2 class="section-label">Nossos Encontros</h2>
+
+      <div class="encontro-item">
+        <div class="encontro-label">Mães & Vinhos</div>
+        <div class="encontro-gallery">
+          <a href="eventos/maes-e-vinhos.html"><img src="eventos/img/maes-e-vinhos/foto-painel.jpg" alt="Grupo de mães posando em frente ao painel"></a>
+          <a href="eventos/maes-e-vinhos.html"><img src="eventos/img/maes-e-vinhos/brinde-grupo.jpg" alt="Mães brindando com taças"></a>
+          <a href="eventos/maes-e-vinhos.html"><img src="eventos/img/maes-e-vinhos/grupo-tacas.jpg" alt="Grupo com taças e globo de discoteca"></a>
+        </div>
+      </div>
+
+      <div class="encontro-item">
+        <div class="encontro-label">Conexão e Natureza</div>
+        <div class="encontro-gallery">
+          <a href="eventos/conexao-natureza.html"><img src="eventos/img/conexao-natureza/roda-cachoeira.jpg" alt="Roda com cachoeira ao fundo"></a>
+          <a href="eventos/conexao-natureza.html"><img src="eventos/img/conexao-natureza/meditacao-mata.jpg" alt="Meditação na mata"></a>
+          <a href="eventos/conexao-natureza.html"><img src="eventos/img/conexao-natureza/trilha-selfie.jpg" alt="Selfie na trilha"></a>
+        </div>
+      </div>
+
+      <div class="encontro-item">
+        <div class="encontro-label">Passeio de Lancha</div>
+        <div class="encontro-gallery">
+          <a href="eventos/lancha.html"><img src="eventos/img/lancha/selfie-grupo-mar.jpg" alt="Selfie na lancha"></a>
+          <a href="eventos/lancha.html"><img src="eventos/img/lancha/banho-mar.jpg" alt="Grupo no mar"></a>
+          <a href="eventos/lancha.html"><img src="eventos/img/lancha/grupo-narnia.jpg" alt="Grupo na lancha Nárnia"></a>
+        </div>
+      </div>
     </section>
 
     <!-- Links -->
@@ -484,19 +675,6 @@
           </div>
           <span class="arrow">→</span>
         </a>
-
-        <!-- Eventos Anteriores — descomentar quando estiver pronto
-        <a href="https://linktr.ee/maesevinhos" class="link-item" target="_blank" rel="noopener">
-          <span class="link-dot ev">
-            <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
-          </span>
-          <div class="link-text">
-            <div class="name">Eventos Anteriores</div>
-            <div class="note">Veja o que já vivemos juntas</div>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-        -->
       </div>
     </nav>
 

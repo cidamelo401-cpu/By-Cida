@@ -48,7 +48,7 @@
 }
 
 body {
-  font-family: 'Karla', 'Segoe UI', system-ui, sans-serif;
+  font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
   background: var(--ground);
   color: var(--text);
   min-height: 100vh;
@@ -96,7 +96,7 @@ body {
 }
 
 .hero h1 {
-  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-family: 'Playfair Display', 'Georgia', serif;
   font-size: 38px;
   font-weight: 600;
   line-height: 1.1;
@@ -198,14 +198,14 @@ body {
 }
 
 .detail-card .value {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', serif;
   font-size: 20px;
   font-weight: 600;
   color: var(--text);
 }
 
 .detail-card .value small {
-  font-family: 'Karla', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 12px;
   font-weight: 400;
   color: var(--text-soft);
@@ -332,7 +332,7 @@ body {
 }
 
 .evento-footer a {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', serif;
   font-size: 15px;
   font-weight: 500;
   color: var(--accent);
