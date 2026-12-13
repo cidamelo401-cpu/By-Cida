@@ -7,59 +7,62 @@
   <meta name="description" content="Você é mãe, mas também é mulher, sonho, força e recomeço. Reconecte-se com quem você é além da maternidade.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --ground: #F0EDE8;
-      --surface: #FAFAF7;
-      --text: #2A2118;
-      --text-soft: #8C7E72;
-      --accent: #7B2040;
-      --accent-light: rgba(123, 32, 64, 0.08);
-      --brass: #A6884D;
-      --brass-soft: rgba(166, 136, 77, 0.15);
-      --border: rgba(42, 33, 24, 0.1);
-      --shadow-sm: 0 1px 3px rgba(42, 33, 24, 0.04);
-      --shadow-md: 0 4px 16px rgba(42, 33, 24, 0.06);
+      --ground: #F5F0EB;
+      --surface: #FDFBF8;
+      --text: #3D2E22;
+      --text-soft: #9B8C7F;
+      --accent: #8B3A5A;
+      --accent-soft: rgba(139, 58, 90, 0.07);
+      --rose: #C4788E;
+      --brass: #B89B6A;
+      --brass-soft: rgba(184, 155, 106, 0.12);
+      --border: rgba(61, 46, 34, 0.08);
+      --shadow-sm: 0 2px 8px rgba(61, 46, 34, 0.04);
+      --shadow-md: 0 4px 20px rgba(61, 46, 34, 0.06);
       --green-wa: #25D366;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --ground: #1A1614;
-        --surface: #242019;
-        --text: #E8E2DA;
-        --text-soft: #9C9188;
-        --accent: #D4708B;
-        --accent-light: rgba(212, 112, 139, 0.1);
-        --brass: #C9A962;
-        --brass-soft: rgba(201, 169, 98, 0.12);
-        --border: rgba(232, 226, 218, 0.08);
-        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
-        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+        --ground: #1C1816;
+        --surface: #262019;
+        --text: #EAE4DB;
+        --text-soft: #A09589;
+        --accent: #D4869F;
+        --accent-soft: rgba(212, 134, 159, 0.08);
+        --rose: #D4869F;
+        --brass: #CCAD74;
+        --brass-soft: rgba(204, 173, 116, 0.1);
+        --border: rgba(234, 228, 219, 0.06);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.25);
         --green-wa: #4ADE80;
       }
     }
 
     :root[data-theme="dark"] {
-      --ground: #1A1614;
-      --surface: #242019;
-      --text: #E8E2DA;
-      --text-soft: #9C9188;
-      --accent: #D4708B;
-      --accent-light: rgba(212, 112, 139, 0.1);
-      --brass: #C9A962;
-      --brass-soft: rgba(201, 169, 98, 0.12);
-      --border: rgba(232, 226, 218, 0.08);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
-      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --ground: #1C1816;
+      --surface: #262019;
+      --text: #EAE4DB;
+      --text-soft: #A09589;
+      --accent: #D4869F;
+      --accent-soft: rgba(212, 134, 159, 0.08);
+      --rose: #D4869F;
+      --brass: #CCAD74;
+      --brass-soft: rgba(204, 173, 116, 0.1);
+      --border: rgba(234, 228, 219, 0.06);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.25);
       --green-wa: #4ADE80;
     }
 
     body {
-      font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+      font-family: 'DM Sans', system-ui, sans-serif;
       background: var(--ground);
       color: var(--text);
       min-height: 100vh;
@@ -70,177 +73,199 @@
 
     .page {
       width: 100%;
-      max-width: 680px;
-      padding: 48px 24px 64px;
+      max-width: 600px;
+      padding: 40px 24px 72px;
     }
 
-    /* ── Profile ── */
-    .profile {
-      margin-bottom: 40px;
+    /* ── Hero com foto da Ana ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 48px;
     }
 
-    .profile h1 {
-      font-family: 'Playfair Display', 'Georgia', serif;
-      font-size: 42px;
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.5px;
+    .hero-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--brass-soft);
+      box-shadow: 0 8px 32px rgba(139, 58, 90, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.15;
       color: var(--text);
-      text-wrap: balance;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--rose);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
       margin-bottom: 16px;
     }
 
-    .profile h1 em {
-      font-style: italic;
-      font-weight: 500;
-      color: var(--accent);
-    }
-
-    .profile-bio {
-      font-size: 17px;
-      line-height: 1.65;
+    .hero-bio {
+      font-size: 16px;
+      line-height: 1.7;
       color: var(--text-soft);
       font-weight: 300;
-      max-width: 34ch;
+      max-width: 36ch;
+      margin: 0 auto;
     }
 
-    /* ── Ana card ── */
-    .ana-card {
+    /* ── Delicate divider ── */
+    .divider {
       display: flex;
       align-items: center;
-      gap: 18px;
-      margin-bottom: 32px;
+      justify-content: center;
+      gap: 12px;
+      margin: 36px 0;
+      color: var(--brass);
+      opacity: 0.4;
     }
 
-    .ana-card img {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--brass);
-    }
-
-    .ana-card .ana-info {
+    .divider::before,
+    .divider::after {
+      content: '';
       flex: 1;
+      height: 1px;
+      background: var(--border);
     }
 
-    .ana-card .ana-name {
+    .divider span {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* ── Ana intro ── */
+    .ana-intro {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .ana-intro .ana-name {
       font-family: 'Playfair Display', serif;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .ana-card .ana-role {
-      font-size: 13px;
-      color: var(--accent);
+      font-size: 22px;
       font-weight: 500;
-      letter-spacing: 0.3px;
-      margin-top: 2px;
+      color: var(--text);
+      margin-bottom: 4px;
     }
 
-    .ana-card .ana-ig {
+    .ana-intro .ana-role {
+      font-size: 13px;
+      color: var(--rose);
+      font-weight: 400;
+      letter-spacing: 0.8px;
+    }
+
+    .ana-intro .ana-ig {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      margin-top: 6px;
+      margin-top: 10px;
       font-size: 13px;
       color: var(--text-soft);
       text-decoration: none;
       transition: color 0.2s;
     }
 
-    .ana-card .ana-ig:hover { color: var(--accent); }
+    .ana-intro .ana-ig:hover { color: var(--accent); }
+    .ana-intro .ana-ig svg { width: 14px; height: 14px; fill: currentColor; }
 
-    .ana-card .ana-ig svg { width: 14px; height: 14px; fill: currentColor; }
-
-    /* ── Section headers ── */
+    /* ── Section label ── */
     .section-label {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 2.5px;
       color: var(--brass);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      text-align: center;
     }
 
     /* ── Historia ── */
     .historia {
-      margin-bottom: 36px;
+      margin-bottom: 40px;
     }
 
     .historia p {
-      font-size: 16px;
-      line-height: 1.7;
+      font-size: 15px;
+      line-height: 1.75;
       color: var(--text);
       margin-bottom: 14px;
       font-weight: 300;
     }
 
-    .historia p strong {
-      font-weight: 600;
+    .historia p strong { font-weight: 500; }
+
+    .story-quote {
+      border-left: 2px solid var(--rose);
+      padding: 18px 22px;
+      margin: 24px 0;
+      background: var(--accent-soft);
+      border-radius: 0 12px 12px 0;
     }
 
-    .historia .story-quote {
-      border-left: 3px solid var(--brass);
-      padding: 16px 20px;
-      margin: 20px 0;
-      background: var(--brass-soft);
-      border-radius: 0 10px 10px 0;
-    }
-
-    .historia .story-quote p {
+    .story-quote p {
       font-family: 'Playfair Display', serif;
-      font-size: 17px;
+      font-size: 16px;
       font-style: italic;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--text);
-      margin-bottom: 0;
+      margin-bottom: 0 !important;
       font-weight: 400;
     }
 
-    .historia .read-more {
+    .read-more {
       display: inline-block;
-      margin-top: 16px;
-      font-size: 14px;
+      margin-top: 12px;
+      font-size: 13px;
       color: var(--accent);
       text-decoration: none;
       font-weight: 500;
+      letter-spacing: 0.3px;
     }
 
-    .historia .read-more:hover { text-decoration: underline; }
+    .read-more:hover { text-decoration: underline; }
 
-    /* ── Nossos Encontros (gallery grid) ── */
+    /* ── Encontros (galerias suaves) ── */
     .encontros {
-      margin-bottom: 36px;
+      margin-bottom: 40px;
     }
 
     .encontro-item {
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
-    .encontro-item .encontro-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--brass);
+    .encontro-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--text);
       margin-bottom: 10px;
+      text-align: center;
     }
 
     .encontro-gallery {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 4px;
-      border-radius: 10px;
+      gap: 5px;
+      border-radius: 14px;
       overflow: hidden;
-    }
-
-    .encontro-gallery img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      display: block;
     }
 
     .encontro-gallery a {
@@ -249,173 +274,56 @@
       text-decoration: none;
     }
 
-    .encontro-gallery a img {
-      transition: transform 0.3s ease;
+    .encontro-gallery img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease, opacity 0.3s;
     }
 
     .encontro-gallery a:hover img {
-      transform: scale(1.05);
+      transform: scale(1.06);
+      opacity: 0.9;
     }
 
-    /* ── Events ── */
-    .events {
-      margin-bottom: 36px;
-    }
+    /* ── Links delicados ── */
+    .link-section { margin-bottom: 40px; }
 
-    .event-list {
+    .link-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .event-card {
+    .link-item {
       display: flex;
       align-items: center;
       gap: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
       padding: 14px 16px;
       text-decoration: none;
       color: var(--text);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
-    .event-card:hover, .event-card:focus-visible {
-      transform: translateY(-2px);
+    .link-item:hover, .link-item:focus-visible {
+      transform: translateY(-1px);
       box-shadow: var(--shadow-md);
-      border-color: var(--accent-light);
+      border-color: rgba(139, 58, 90, 0.12);
     }
 
-    .event-card:focus-visible {
+    .link-item:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
-    .event-card:active { transform: translateY(0); }
-
-    .event-date {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: var(--accent-light);
-      flex-shrink: 0;
-    }
-
-    .event-date .day {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--accent);
-    }
-
-    .event-date .month {
-      font-size: 9px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-      opacity: 0.7;
-    }
-
-    .event-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .event-info .name {
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.3;
-    }
-
-    .event-info .detail {
-      font-size: 12px;
-      color: var(--text-soft);
-      font-weight: 300;
-      margin-top: 2px;
-    }
-
-    .event-card .arrow {
-      font-size: 16px;
-      color: var(--text-soft);
-      opacity: 0.3;
-      transition: opacity 0.2s, transform 0.2s;
-      flex-shrink: 0;
-    }
-
-    .event-card:hover .arrow {
-      opacity: 0.8;
-      transform: translateX(2px);
-    }
-
-    /* ── Link List ── */
-    .link-section {
-      margin-bottom: 36px;
-    }
-
-    .link-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .link-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 16px 4px;
-      text-decoration: none;
-      color: var(--text);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.2s ease, padding-left 0.2s ease;
-      position: relative;
-    }
-
-    .link-item:first-child {
-      border-top: 1px solid var(--border);
-    }
-
-    .link-item::before {
-      content: '';
-      position: absolute;
-      left: -2px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 3px;
-      height: 0;
-      background: var(--accent);
-      border-radius: 2px;
-      transition: height 0.25s ease;
-    }
-
-    .link-item:hover::before,
-    .link-item:focus-visible::before {
-      height: 28px;
-    }
-
-    .link-item:hover,
-    .link-item:focus-visible {
-      padding-left: 12px;
-      background: var(--accent-light);
-    }
-
-    .link-item:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-      border-radius: 4px;
-    }
-
     .link-dot {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -423,70 +331,52 @@
       color: #fff;
     }
 
-    .link-dot svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
+    .link-dot svg { width: 18px; height: 18px; fill: currentColor; }
     .link-dot.wa { background: var(--green-wa); }
     .link-dot.ig { background: linear-gradient(135deg, #C13584, #E1306C); }
     .link-dot.ev { background: var(--brass); }
 
-    .link-text {
-      flex: 1;
-      min-width: 0;
-    }
+    .link-text { flex: 1; min-width: 0; }
 
     .link-text .name {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 500;
       line-height: 1.3;
     }
 
     .link-text .note {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-soft);
       font-weight: 300;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .link-item .arrow {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--text-soft);
-      opacity: 0.3;
+      opacity: 0.25;
       transition: opacity 0.2s, transform 0.2s;
     }
 
     .link-item:hover .arrow {
-      opacity: 0.8;
+      opacity: 0.6;
       transform: translateX(2px);
     }
 
-    /* ── Quote ── */
+    /* ── Quote suave ── */
     .pull-quote {
-      padding: 36px 0;
+      text-align: center;
+      padding: 40px 20px;
       margin-bottom: 40px;
-      position: relative;
-    }
-
-    .pull-quote::before {
-      content: '';
-      display: block;
-      width: 40px;
-      height: 2px;
-      background: var(--brass);
-      margin-bottom: 28px;
     }
 
     .pull-quote blockquote {
-      font-family: 'Playfair Display', 'Georgia', serif;
-      font-size: 30px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
       font-weight: 400;
       font-style: italic;
-      line-height: 1.4;
+      line-height: 1.5;
       color: var(--text);
-      letter-spacing: -0.3px;
       text-wrap: balance;
     }
 
@@ -494,67 +384,68 @@
       display: block;
       font-family: 'DM Sans', sans-serif;
       font-style: normal;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--brass);
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     /* ── Footer ── */
     .footer {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding-top: 20px;
+      text-align: center;
+      padding-top: 24px;
       border-top: 1px solid var(--border);
     }
 
     .footer-brand {
       font-family: 'Playfair Display', serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--text-soft);
     }
 
     .footer-year {
+      display: block;
       font-size: 11px;
       color: var(--text-soft);
-      opacity: 0.5;
+      opacity: 0.4;
+      margin-top: 4px;
     }
 
-    /* ── Entrance ── */
+    /* ── Animations ── */
     @media (prefers-reduced-motion: no-preference) {
-      .profile, .historia, .encontros, .events, .link-section, .pull-quote, .footer {
-        animation: enter 0.5s ease both;
+      .hero, .historia, .encontros, .link-section, .pull-quote, .footer {
+        animation: fadeUp 0.6s ease both;
       }
-      .profile       { animation-delay: 0s; }
-      .historia      { animation-delay: 0.08s; }
-      .encontros     { animation-delay: 0.16s; }
-      .link-section  { animation-delay: 0.24s; }
-      .pull-quote    { animation-delay: 0.32s; }
-      .footer        { animation-delay: 0.38s; }
+      .hero          { animation-delay: 0s; }
+      .historia      { animation-delay: 0.1s; }
+      .encontros     { animation-delay: 0.2s; }
+      .link-section  { animation-delay: 0.3s; }
+      .pull-quote    { animation-delay: 0.35s; }
+      .footer        { animation-delay: 0.4s; }
 
-      @keyframes enter {
-        from { opacity: 0; transform: translateY(14px); }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
         to   { opacity: 1; transform: translateY(0); }
       }
     }
 
     @media (min-width: 600px) {
       .page { padding: 64px 40px 80px; }
-      .profile h1 { font-size: 52px; }
-      .profile-bio { font-size: 19px; max-width: none; }
-      .pull-quote blockquote { font-size: 34px; }
-      .historia p { font-size: 17px; }
-      .ana-card img { width: 110px; height: 110px; }
+      .hero-photo { width: 240px; height: 240px; }
+      .hero h1 { font-size: 44px; }
+      .hero-bio { font-size: 17px; }
+      .pull-quote blockquote { font-size: 28px; }
+      .historia p { font-size: 16px; }
     }
 
     @media (max-width: 380px) {
-      .profile h1 { font-size: 34px; }
-      .pull-quote blockquote { font-size: 24px; }
-      .page { padding: 36px 18px 48px; }
+      .hero h1 { font-size: 30px; }
+      .hero-photo { width: 160px; height: 160px; }
+      .pull-quote blockquote { font-size: 20px; }
+      .page { padding: 32px 18px 48px; }
       .encontro-gallery { grid-template-columns: 1fr 1fr; }
     }
   </style>
@@ -562,40 +453,34 @@
 <body>
   <div class="page">
 
-    <header class="profile">
+    <!-- Hero com foto grande centralizada -->
+    <header class="hero">
+      <img src="eventos/img/sobre/ana-claudia-nova.png" alt="Ana Claudia Bandrade" class="hero-photo">
       <h1>Mulher <em>Além</em> de&nbsp;Mãe</h1>
-      <p class="profile-bio">Você é mãe, mas também é mulher, sonho, força e recomeço. Reconecte-se com quem você é.</p>
+      <p class="hero-subtitle">Terapeuta e Mentora de Mães</p>
+      <p class="hero-bio">Você é mãe, mas também é mulher, sonho, força e recomeço. Reconecte-se com quem você é.</p>
     </header>
 
-    <!-- Ana Claudia -->
-    <div class="ana-card">
-      <img src="eventos/img/sobre/ana-claudia-nova.png" alt="Ana Claudia Bandrade">
-      <div class="ana-info">
-        <div class="ana-name">Ana Claudia Bandrade</div>
-        <div class="ana-role">Terapeuta e Mentora de Mães</div>
-        <a href="https://www.instagram.com/anaclaudiasbandrade" target="_blank" rel="noopener" class="ana-ig">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-          @anaclaudiasbandrade
-        </a>
-      </div>
-    </div>
+    <div class="divider"><span>✦</span></div>
 
     <!-- Nossa História -->
     <section class="historia">
       <h2 class="section-label">Como tudo começou</h2>
       <p>Quando a Maya nasceu, a Ana atravessou um puerpério intenso, marcado por uma crise de pânico logo no terceiro dia de vida da filha e diversas crises de ansiedade que exigiram terapia e apoio para que ela reencontrasse o próprio eixo.</p>
-      <p>Sete meses depois, o cenário ainda era desafiador. A privação severa de sono somada à rotina exaustiva desencadeou uma profunda crise de identidade. O antigo trabalho já não fazia sentido e a Ana sentia uma saudade imensa da mulher que era antes.</p>
-      <p>Incentivada pela cunhada, tomou uma decisão simples: alugou o salão de festas do prédio e chamou 4 amigas — incluindo a cunhada, que ficou encarregada de levar os vinhos. Depois de confirmar com a pediatra se podia tomar uma tacinha amamentando, pediu pizzas e se permitiu viver aquela noite.</p>
+      <p>Sete meses depois, a privação severa de sono somada à rotina exaustiva desencadeou uma profunda crise de identidade. O antigo trabalho já não fazia sentido e a Ana sentia uma saudade imensa da mulher que era antes.</p>
+      <p>Incentivada pela cunhada, tomou uma decisão simples: alugou o salão de festas do prédio e chamou 4 amigas — incluindo a cunhada, encarregada de levar os vinhos. Depois de confirmar com a pediatra se podia tomar uma tacinha amamentando, pediu pizzas e se permitiu viver aquela noite.</p>
 
       <div class="story-quote">
         <p>"Eu só queria um canto onde eu pudesse falar que estava difícil sem ouvir 'mas aproveita, passa rápido'."</p>
       </div>
 
-      <p>Seis meses depois, o pedido veio das próprias amigas: queriam repetir a dose. No segundo encontro, já eram 8 mulheres. Ali, a Ana enxergou que aquilo era uma necessidade real de muitas mães que precisavam de um espaço seguro de acolhimento.</p>
-      <p>A Noite do Vinho virou o <strong>Mães & Vinhos</strong>. De 4, foram para 8, depois 10, 20... Hoje, os encontros reúnem dezenas de mulheres. E a comunidade cresceu junto: já passam de 200 mulheres no grupo do WhatsApp. Além dos encontros com vinho, vieram os passeios de lancha, as imersões na natureza e as viagens em grupo.</p>
+      <p>Seis meses depois, o pedido veio das próprias amigas: queriam repetir. No segundo encontro, já eram 8. Ali, a Ana enxergou que aquilo era uma necessidade real de muitas mães que precisavam de um espaço seguro.</p>
+      <p>A Noite do Vinho virou o <strong>Mães & Vinhos</strong>. De 4, foram para 8, depois 10, 20... Hoje a comunidade passa de 200 mulheres. Além dos encontros com vinho, vieram os passeios de lancha, as imersões na natureza e as viagens em grupo.</p>
 
       <a href="eventos/nossa-historia.html" class="read-more">Leia a história completa →</a>
     </section>
+
+    <div class="divider"><span>✦</span></div>
 
     <!-- Nossos Encontros -->
     <section class="encontros">
@@ -606,7 +491,7 @@
         <div class="encontro-gallery">
           <a href="eventos/maes-e-vinhos.html"><img src="eventos/img/maes-e-vinhos/foto-painel.jpg" alt="Grupo de mães posando em frente ao painel"></a>
           <a href="eventos/maes-e-vinhos.html"><img src="eventos/img/maes-e-vinhos/brinde-grupo.jpg" alt="Mães brindando com taças"></a>
-          <a href="eventos/maes-e-vinhos.html"><img src="eventos/img/maes-e-vinhos/grupo-tacas.jpg" alt="Grupo com taças e globo de discoteca"></a>
+          <a href="eventos/maes-e-vinhos.html"><img src="eventos/img/maes-e-vinhos/grupo-tacas.jpg" alt="Grupo com taças"></a>
         </div>
       </div>
 
@@ -624,10 +509,12 @@
         <div class="encontro-gallery">
           <a href="eventos/lancha.html"><img src="eventos/img/lancha/selfie-grupo-mar.jpg" alt="Selfie na lancha"></a>
           <a href="eventos/lancha.html"><img src="eventos/img/lancha/banho-mar.jpg" alt="Grupo no mar"></a>
-          <a href="eventos/lancha.html"><img src="eventos/img/lancha/grupo-narnia.jpg" alt="Grupo na lancha Nárnia"></a>
+          <a href="eventos/lancha.html"><img src="eventos/img/lancha/grupo-narnia.jpg" alt="Grupo na lancha"></a>
         </div>
       </div>
     </section>
+
+    <div class="divider"><span>✦</span></div>
 
     <!-- Links -->
     <nav class="link-section">
@@ -671,7 +558,7 @@
           </span>
           <div class="link-text">
             <div class="name">Fale Conosco</div>
-            <div class="note">Tire dúvidas ou saiba mais sobre os eventos</div>
+            <div class="note">Tire dúvidas ou saiba mais</div>
           </div>
           <span class="arrow">→</span>
         </a>
