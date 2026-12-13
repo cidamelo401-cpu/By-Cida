@@ -3,11 +3,202 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Próximos Eventos — Mulher Além de Mãe</title>
+  <title>Nossos Eventos — Mulher Além de Mãe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css">
+  <style>
+    :root {
+      --rose: #8B3A5A;
+      --rose-light: #C4788E;
+      --rose-soft: #E8C8D4;
+      --brass: #B89B6A;
+      --ground: #F5F0EB;
+      --text: #3A2A2A;
+      --text-soft: #6B5A5A;
+      --white: #FFFFFF;
+      --card-bg: #FFFFFF;
+      --shadow: rgba(139, 58, 90, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --rose: #C4788E;
+        --rose-light: #D4A0B2;
+        --rose-soft: #4A2A3A;
+        --brass: #D4B88A;
+        --ground: #1A1216;
+        --text: #E8D8D8;
+        --text-soft: #B8A0A0;
+        --white: #1A1216;
+        --card-bg: #2A1E24;
+        --shadow: rgba(0, 0, 0, 0.3);
+      }
+    }
+    :root[data-theme="dark"] {
+      --rose: #C4788E;
+      --rose-light: #D4A0B2;
+      --rose-soft: #4A2A3A;
+      --brass: #D4B88A;
+      --ground: #1A1216;
+      --text: #E8D8D8;
+      --text-soft: #B8A0A0;
+      --white: #1A1216;
+      --card-bg: #2A1E24;
+      --shadow: rgba(0, 0, 0, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ground);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .back {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--rose-light);
+      text-decoration: none;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+    .back:hover { color: var(--rose); }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      text-align: center;
+      color: var(--rose-soft);
+      font-size: 0.75rem;
+      letter-spacing: 8px;
+      margin: 28px 0;
+    }
+
+    .event-card {
+      display: block;
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px var(--shadow);
+      text-decoration: none;
+      color: var(--text);
+      margin-bottom: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .event-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px var(--shadow);
+    }
+
+    .event-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .event-info {
+      padding: 16px 20px 20px;
+    }
+
+    .event-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--rose-soft);
+      color: var(--rose);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .event-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+
+    .event-detail {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .note-box {
+      text-align: center;
+      padding: 20px 24px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--rose-soft);
+      margin-top: 12px;
+    }
+    .note-box p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .note-box p:last-child { margin-bottom: 0; }
+    .note-box a {
+      display: inline-block;
+      background: var(--rose);
+      color: #FFFFFF;
+      padding: 10px 24px;
+      border-radius: 24px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .note-box a:hover { background: var(--rose-light); }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+    }
+    .footer a {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--rose-light);
+      text-decoration: none;
+    }
+
+    @media (min-width: 480px) {
+      .hero h1 { font-size: 2rem; }
+      .event-card img { height: 240px; }
+    }
+  </style>
 </head>
 <body>
   <div class="page">
@@ -15,38 +206,54 @@
     <a href="../index.html" class="back">← Voltar</a>
 
     <div class="hero">
-      <h1>Próximos Eventos</h1>
-      <p class="hero-lead">Encontros, passeios e experiências pensados pra você que é mãe — mas também é mulher.</p>
+      <h1>Nossos Eventos</h1>
+      <p>Cada encontro foi único — momentos de conexão, risadas e acolhimento entre mulheres que são mães, mas também muito mais.</p>
     </div>
 
-    <div class="section">
-      <div class="detail-grid">
+    <div class="divider">✦ ✦ ✦</div>
 
-<a href="conexao-natureza.html" class="detail-card full" style="display: block; text-decoration: none; color: var(--text); transition: background 0.2s; cursor: pointer;">
-          <div class="label">17 de outubro</div>
-          <div class="value">Mães, Conexão e Natureza <small>— Sítio Anju, Atibaia · Realizado em 17/10</small></div>
-        </a>
-
-        <a href="buzios.html" class="detail-card full" style="display: block; text-decoration: none; color: var(--text); transition: background 0.2s; cursor: pointer;">
-          <div class="label">06 a 08 de novembro</div>
-          <div class="value">Viagem Búzios das Mães <small>— 2 diárias · Inscrições encerradas</small></div>
-        </a>
-
-        <a href="lancha.html" class="detail-card full" style="display: block; text-decoration: none; color: var(--text); transition: background 0.2s; cursor: pointer;">
-          <div class="label">14 ou 28 de novembro</div>
-          <div class="value">Passeio de Lancha <small>— Guarujá · Duas datas disponíveis</small></div>
-        </a>
-
+    <a href="maes-e-vinhos.html" class="event-card">
+      <img src="img/maes-e-vinhos/brinde-grupo.jpg" alt="Mães & Vinhos — brinde em grupo">
+      <div class="event-info">
+        <span class="event-badge">Realizado</span>
+        <div class="event-title">Mães & Vinhos</div>
+        <div class="event-detail">Nosso primeiro encontro — uma noite de vinhos, conversa e conexão entre mães.</div>
       </div>
-    </div>
+    </a>
 
-    <div class="section">
-      <div class="note-box">
-        <strong>Quer saber valores e condições?</strong> Chama no WhatsApp ou acesse a página de cada evento acima.
+    <a href="conexao-natureza.html" class="event-card">
+      <img src="img/conexao-natureza/roda-cachoeira.jpg" alt="Conexão e Natureza — roda na cachoeira">
+      <div class="event-info">
+        <span class="event-badge">Realizado · 17/10</span>
+        <div class="event-title">Mães, Conexão e Natureza</div>
+        <div class="event-detail">Sítio Anju, Atibaia — trilha, meditação, piquenique e muita leveza.</div>
       </div>
+    </a>
+
+    <a href="buzios.html" class="event-card">
+      <img src="img/buzios/area-piscina.jpg" alt="Viagem Búzios — área da piscina">
+      <div class="event-info">
+        <span class="event-badge">Realizado · 06–08/11</span>
+        <div class="event-title">Viagem Búzios das Mães</div>
+        <div class="event-detail">3 dias em Búzios — piscina, praia e uma pausa que toda mãe merece.</div>
+      </div>
+    </a>
+
+    <a href="lancha.html" class="event-card">
+      <img src="img/lancha/selfie-grupo-mar.jpg" alt="Passeio de Lancha — grupo no mar">
+      <div class="event-info">
+        <span class="event-badge">Realizado · Nov/2024</span>
+        <div class="event-title">Passeio de Lancha</div>
+        <div class="event-detail">Guarujá — um dia no mar com sol, brisa e companhia incrível.</div>
+      </div>
+    </a>
+
+    <div class="note-box">
+      <p>Quer ser avisada dos próximos eventos? Entre na nossa comunidade no WhatsApp!</p>
+      <a href="https://wa.me/5511972955251?text=Oi%20Ana!%20Quero%20ser%20avisada%20dos%20pr%C3%B3ximos%20eventos%20%F0%9F%92%9C">Quero ser avisada</a>
     </div>
 
-    <div class="evento-footer">
+    <div class="footer">
       <a href="../index.html">Mulher Além de Mãe</a>
     </div>
 
